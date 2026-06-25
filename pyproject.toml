@@ -1,0 +1,42 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "higher-order-locomotion"
+version = "0.1.0"
+description = "Cell-complex policy priors for quadruped locomotion under actuator degradation"
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+authors = [{name = "Zafir Shamsi"}]
+dependencies = [
+  "numpy>=1.26",
+  "scipy>=1.11",
+  "matplotlib>=3.8",
+  "networkx>=3.2",
+  "pillow>=10",
+  "imageio>=2.31",
+  "mujoco>=3.1",
+  "torch>=2.1",
+]
+
+[project.optional-dependencies]
+sim = [
+  "jax>=0.4.30",
+  "brax>=0.12",
+  "mujoco-mjx>=3.1",
+  "flax>=0.8",
+  "optax>=0.2",
+]
+dev = ["pytest>=8", "hypothesis>=6"]
+
+[project.urls]
+Source = "https://github.com/ZShamsi987/higher-order-locomotion"
+
+[tool.setuptools.packages.find]
+include = ["holo*"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]

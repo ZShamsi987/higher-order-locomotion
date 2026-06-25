@@ -1,0 +1,21 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.hypothesis/
+.DS_Store
+
+# robot models are fetched by scripts/fetch_robot_models.sh
+third_party/
+
+# training and evaluation outputs
+runs/
+outputs/
+logs/
+*.pkl
+*.npz
+!topocyclebench/examples/generated_report/arrays/*.npz
