@@ -1,0 +1,11 @@
+nodes: [front-left, front-right, rear-left, rear-right]
+edges:
+  - [front-left, front-right]
+  - [front-left, rear-left]
+  - [front-left, rear-right]
+  - [front-right, rear-left]
+  - [front-right, rear-right]
+  - [rear-left, rear-right]
+faces: []
+metadata: {fixture: quadruped_k4}
+

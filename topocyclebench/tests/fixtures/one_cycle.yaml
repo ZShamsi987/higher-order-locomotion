@@ -1,0 +1,8 @@
+nodes: [a, b, c]
+edges:
+  - [a, b]
+  - [b, c]
+  - [c, a]
+faces: []
+metadata: {fixture: one_cycle}
+

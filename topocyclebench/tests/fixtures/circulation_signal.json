@@ -1,0 +1,9 @@
+{
+  "values": [
+    {"source": "a", "target": "b", "value": 1.0},
+    {"source": "b", "target": "c", "value": 1.0},
+    {"source": "c", "target": "a", "value": 1.0}
+  ],
+  "metadata": {"fixture": "unit_circulation"}
+}
+

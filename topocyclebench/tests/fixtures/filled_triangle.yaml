@@ -1,0 +1,9 @@
+nodes: [a, b, c]
+edges:
+  - [a, b]
+  - [b, c]
+  - [c, a]
+faces:
+  - [a, b, c]
+metadata: {fixture: filled_triangle}
+

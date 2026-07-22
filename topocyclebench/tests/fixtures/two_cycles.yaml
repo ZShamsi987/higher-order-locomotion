@@ -1,0 +1,11 @@
+nodes: [a, b, c, d, e]
+edges:
+  - [a, b]
+  - [b, c]
+  - [c, a]
+  - [a, d]
+  - [d, e]
+  - [e, a]
+faces: []
+metadata: {fixture: two_independent_cycles}
+
