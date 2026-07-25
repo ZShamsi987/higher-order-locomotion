@@ -1,0 +1,15 @@
+experiment_id: quadruped-noise
+scenario: additive_noise
+adapter: quadruped
+seed: 1302
+trials: 5
+parameters:
+  gait: pace
+  steps: 400
+  fill_contact_faces: false
+sweep:
+  noise: [0.0, 0.03, 0.1, 0.2, 0.4]
+descriptors:
+  - {name: adaptive_harmonic, missing_policy: error}
+  - {name: fixed_least_squares, missing_policy: error}
+

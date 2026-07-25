@@ -1,0 +1,15 @@
+experiment_id: quadruped-missing-foot
+scenario: missing_edges
+adapter: quadruped
+seed: 6003
+trials: 10
+parameters:
+  gait: pace
+  steps: 500
+  unavailable_feet: [rear-right]
+  mask_contact_edges: false
+  fill_contact_faces: false
+descriptors:
+  - {name: adaptive_harmonic, missing_policy: masked_least_squares}
+  - {name: fixed_least_squares, missing_policy: masked_least_squares}
+  - {name: direct_difference, missing_policy: drop_sample}

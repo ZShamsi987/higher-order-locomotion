@@ -1,0 +1,21 @@
+experiment_id: oscillator-missing-edges
+scenario: missing_edges
+adapter: oscillator
+seed: 1202
+trials: 5
+parameters:
+  nodes: 7
+  cycles: 3
+  steps: 300
+  contiguous: true
+  missing_duration: 8
+sweep:
+  missing_fraction: [0.0, 0.1, 0.25, 0.4]
+descriptors:
+  - name: adaptive_harmonic
+    missing_policy: masked_least_squares
+  - name: fixed_least_squares
+    missing_policy: masked_least_squares
+  - name: direct_difference
+    missing_policy: drop_sample
+

@@ -1,0 +1,11 @@
+experiment_id: quadruped-disabled-leg
+scenario: topology_changing_transfer
+adapter: quadruped
+seed: 6008
+trials: 10
+parameters: {gait: trot, steps: 600, transition_index: 300, disabled_foot: rear-right, fill_contact_faces: false}
+descriptors:
+  - {name: adaptive_harmonic, missing_policy: masked_least_squares}
+  - {name: fixed_least_squares, missing_policy: masked_least_squares}
+  - {name: direct_difference, missing_policy: drop_sample}
+

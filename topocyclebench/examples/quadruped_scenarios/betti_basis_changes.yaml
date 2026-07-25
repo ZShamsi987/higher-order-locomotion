@@ -1,0 +1,10 @@
+experiment_id: quadruped-betti-basis
+scenario: dynamic_face_filling
+adapter: oscillator
+seed: 6006
+trials: 10
+parameters: {nodes: 6, cycles: 2, steps: 500, transition_index: 150, return_index: 350}
+descriptors:
+  - {name: adaptive_harmonic, missing_policy: error}
+  - {name: fixed_least_squares, missing_policy: error}
+

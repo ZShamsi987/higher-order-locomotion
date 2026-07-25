@@ -1,0 +1,15 @@
+experiment_id: quadruped-cross-robot-reuse
+scenario: cross_system_reuse
+adapter: quadruped
+seed: 6007
+trials: 10
+parameters:
+  gait: bound
+  steps: 500
+  fill_contact_faces: false
+  source_geometry: {model: Go2-like, scale: 1.0}
+  target_geometry: {model: ANYmal-like, scale: 1.4}
+descriptors:
+  - {name: adaptive_harmonic, missing_policy: error}
+  - {name: fixed_least_squares, missing_policy: error}
+

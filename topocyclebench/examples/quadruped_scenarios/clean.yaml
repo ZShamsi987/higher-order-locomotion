@@ -1,0 +1,10 @@
+experiment_id: quadruped-clean
+scenario: clean_fixed_topology
+adapter: quadruped
+seed: 6001
+trials: 10
+parameters: {gait: trot, steps: 500, fill_contact_faces: false}
+descriptors:
+  - {name: adaptive_harmonic, missing_policy: error}
+  - {name: fixed_least_squares, missing_policy: error}
+

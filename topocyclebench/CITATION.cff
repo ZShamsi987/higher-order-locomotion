@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "If you use TopoCycleBench, please cite this software."
+title: "TopoCycleBench: topology-adaptive cyclic coordination analysis and benchmarking"
+version: 0.1.0
+date-released: 2026-07-22
+type: software
+authors:
+  - family-names: "Shamsi"
+    given-names: "Zafir"
+license: BSD-3-Clause
+repository-code: "https://github.com/ZShamsi987/higher-order-locomotion"
+keywords:
+  - Hodge decomposition
+  - dynamic topology
+  - cyclic coordination
+  - benchmarking
+

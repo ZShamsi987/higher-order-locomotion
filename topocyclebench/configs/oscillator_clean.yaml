@@ -1,0 +1,18 @@
+experiment_id: oscillator-clean
+scenario: clean_fixed_topology
+adapter: oscillator
+seed: 1201
+trials: 5
+parameters:
+  nodes: 6
+  cycles: 2
+  steps: 300
+sweep:
+  signal_amplitude: [0.5, 1.0, 2.0]
+  redundant_edges: [0, 2]
+descriptors:
+  - name: adaptive_harmonic
+    missing_policy: error
+  - name: fixed_least_squares
+    missing_policy: error
+

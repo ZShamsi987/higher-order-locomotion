@@ -1,0 +1,15 @@
+experiment_id: quadruped-contact-transition
+scenario: abrupt_topology_transitions
+adapter: quadruped
+seed: 1304
+trials: 5
+parameters:
+  gait: trot_to_pace
+  steps: 500
+  duty_factor: 0.6
+  fill_contact_faces: true
+descriptors:
+  - {name: adaptive_harmonic, missing_policy: masked_least_squares}
+  - {name: fixed_least_squares, missing_policy: masked_least_squares}
+  - {name: direct_difference, missing_policy: drop_sample}
+

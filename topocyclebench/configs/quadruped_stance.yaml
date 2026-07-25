@@ -1,0 +1,16 @@
+experiment_id: quadruped-stance
+scenario: missing_edges
+adapter: quadruped
+seed: 1303
+trials: 4
+parameters:
+  gait: walk
+  steps: 400
+  duty_factor: 0.6
+  mask_contact_edges: true
+  fill_contact_faces: true
+descriptors:
+  - {name: adaptive_harmonic, missing_policy: masked_least_squares}
+  - {name: fixed_least_squares, missing_policy: masked_least_squares}
+  - {name: direct_difference, missing_policy: drop_sample}
+

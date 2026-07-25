@@ -1,0 +1,43 @@
+experiment_id: example-generated-report
+package_version: 0.1.0
+created_at: '2026-07-22T21:05:31.381151+00:00'
+environment:
+  platform: macOS-15.5-arm64-arm-64bit-Mach-O
+  operating_system: Darwin
+  machine: arm64
+  python: 3.13.0 (v3.13.0:60403a5409f, Oct  7 2024, 00:37:40) [Clang 15.0.0 (clang-1500.3.9.4)]
+  python_executable: /Library/Frameworks/Python.framework/Versions/3.13/bin/python3
+  dependencies:
+    topocyclebench: 0.1.0
+    numpy: 2.1.3
+    scipy: 1.15.2
+    pandas: 2.2.3
+    pyarrow: 24.0.0
+    matplotlib: 3.10.1
+    typer: 0.15.2
+    PyYAML: 6.0.2
+    Jinja2: 3.1.5
+configuration:
+  experiment_id: example-generated-report
+  scenario: clean_fixed_topology
+  adapter: oscillator
+  seed: 2026
+  trials: 1
+  parameters:
+    nodes: 4
+    cycles: 1
+    steps: 8
+  descriptors:
+  - name: adaptive_harmonic
+    missing_policy: error
+  - name: fixed_least_squares
+    missing_policy: error
+descriptors:
+- name: adaptive_harmonic
+  missing_policy: error
+- name: fixed_least_squares
+  missing_policy: error
+random_seeds:
+- 2026
+input_dataset_hash: 1460ed0168dcfce628030677a685ea9be0e7f3216c5445345098c529277c04fa
+git_commit: null

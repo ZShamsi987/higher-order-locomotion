@@ -1,0 +1,9 @@
+experiment_id: quadruped-filled-unfilled
+scenario: dynamic_face_filling
+adapter: oscillator
+seed: 6009
+trials: 10
+parameters: {nodes: 5, cycles: 2, steps: 450, transition_index: 150, return_index: 300}
+descriptors:
+  - {name: adaptive_harmonic, missing_policy: error}
+  - {name: fixed_least_squares, missing_policy: error}
