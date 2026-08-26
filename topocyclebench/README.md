@@ -1,5 +1,9 @@
 # TopoCycleBench
 
+<p align="center">
+  <img src="../docs/media/topocycle_gait.gif" width="760" alt="A trot-to-pace gait with a lost leg, read as a changing cell complex">
+</p>
+
 TopoCycleBench is an open-source Python toolkit for representing, measuring, benchmarking, and visualizing cyclic coordination signals on systems whose topology or observations change over time. Its core works with oriented nodes, edges, faces, edge signals, masks, and dynamic topology snapshots. Built-in adapters cover coupled oscillators and quadruped gait data.
 
 The library deliberately does **not** claim that harmonic coordinates always beat least squares. On a clean, fixed, fully observed complex, an orthonormal harmonic projection and a suitable least-squares cycle estimator can be equivalent. Topology becomes especially relevant when active edges or filled faces change, cycles appear or disappear, or bases must be aligned between systems.
@@ -57,7 +61,13 @@ python3 examples/basic_hodge_decomposition.py
 python3 examples/dynamic_topology.py
 python3 examples/oscillator_benchmark.py
 python3 examples/quadruped_gait_benchmark.py
+python3 examples/gait_topology_animation.py --output gait_topology.gif
 ```
+
+The last example produces the animation at the top of this page: a trot blends
+into a pace, the rear-right foot is then removed, and every frame is decomposed
+into gradient, curl, and harmonic parts while the first Betti number follows the
+contact pattern.
 
 ## CLI
 
@@ -86,7 +96,7 @@ topocycle report results/run-a
 
 Every benchmark output contains a manifest, environment record, Parquet raw results, CSV/JSON summaries, external NumPy arrays, PNG/PDF figures, CSV/LaTeX tables, and Markdown/self-contained HTML reports. Undefined outputs remain in the raw data and are counted explicitly.
 
-A small, complete output is checked in at `examples/generated_report/` for format inspection.
+A small, complete output is checked in at `examples/generated_report/` for format inspection. Ready-made quadruped scenarios live in `examples/quadruped_scenarios/`.
 
 ## Package map
 
