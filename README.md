@@ -16,6 +16,7 @@ whether that structure helps a robot keep walking when its motors start to fail.
 
 **In this repository**
 
+- [Workshop paper](#workshop-paper): accepted at the BLPC Workshop at IROS 2026
 - [Extension](#extension-go2-mjx-and-an-obstacle-course): Go2, GPU training in MJX, a five-tier obstacle course
 - [TopoCycleBench](#topocyclebench): a toolkit for gait cycles on changing topologies
 - [Getting started](#getting-started)
@@ -49,6 +50,55 @@ $S_k$ lets cells of the same rank talk through shared boundaries and cofaces,
 $C_k$ passes information up and down between joints, couplings and limbs, and a
 learned $\alpha_k$ decides how much of each to use. After a few layers, each
 joint's node feature is decoded into its own action.
+
+<p align="center">
+  <img src="docs/media/cell_complex.png" width="48%" alt="The Go1 cell complex: twelve joints, sixteen edges, five faces">
+</p>
+<p align="center">
+  <img src="docs/media/hodge_actor.png" width="100%" alt="Node-edge-face Hodge actor architecture">
+</p>
+
+## Workshop paper
+
+**Higher-Order Morphology Priors for Quadruped Reinforcement Learning Under Actuator Degradation**<br>
+Derek You\*, Zafir Shamsi\*, Keqin Wang\*, Christine Allen-Blanchette<br>
+BLPC Workshop, IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS) 2026<br>
+<sub>\*Equal contribution</sub>
+
+We trained five actors with matched parameter counts on Unitree Go1 velocity
+tracking in MuJoCo Playground: a centralized MLP (MLP-C), a per-joint MLP with no
+communication (MLP-D), a graph convolutional network (GCN), a node-edge Hodge
+actor (Hodge-L), and the full node-edge-face actor (Hodge-F). Every actor shared
+the same critic, reward, randomization and budget (400M steps, 3 seeds).
+
+Actuator degradation scales a motor's torque limit, $\tau^{\max}_i = \rho_i\, \tau^{\max,\mathrm{nom}}_i$
+with $\rho_i \in [0, 1]$. In the degraded regime two motors fail at once. The 66
+possible pairs are split into 44 for training and 22 held out for testing, so the
+evaluation asks about fault combinations the policy has never seen.
+
+| Actor | Degraded → degraded<br>return | survival | velocity RMSE | Degraded → healthy<br>return |
+|:--|:-:|:-:|:-:|:-:|
+| MLP-C | 19.98 ± 0.50 | 0.88 | 0.324 | 24.85 ± 0.21 |
+| MLP-D | 18.15 ± 1.09 | 0.83 | 0.320 | 24.74 ± 0.32 |
+| GCN | 15.35 ± 0.21 | 0.73 | 0.339 | 23.83 ± 0.18 |
+| Hodge-L | 18.61 ± 1.79 | 0.83 | 0.325 | 24.87 ± 0.31 |
+| **Hodge-F** | **22.40 ± 0.63** | **0.94** | **0.252** | **27.17 ± 1.73** |
+
+Trained with faults and tested on the held-out pairs, Hodge-F had the highest
+return, the highest survival rate and the lowest velocity error. The two ablations
+explain where that comes from: MLP-D shows the per-joint layout alone is not
+enough, and GCN shows a plain graph is not enough. Trained with faults and tested
+on a healthy robot, Hodge-F again had the highest return, ahead of the centralized
+MLP. With healthy training the centralized MLP remains a strong baseline, and the
+faces pay off exactly where the policy has to learn compensation.
+
+`holo/degradation/` is a standalone PyTorch implementation of the pieces described
+in the paper: the Go1 cell complex with its oriented incidence matrices (checked
+for $B_1 B_2 = 0$ when it is built), the joint feature layout, multi-rank Hodge
+propagation, the five capacity-matched actors, the fault sampler with its disjoint
+train and held-out split, and the PPO trainer with a held-out evaluator.
+`scripts/run_degradation_study.py` builds the study plan (capacity matching, the
+fault split, the run list) and smoke-tests every cell end to end.
 
 ## Extension: Go2, MJX, and an obstacle course
 
@@ -196,6 +246,18 @@ cd topocyclebench
 pip install -e ".[dev]"
 pytest
 python examples/gait_topology_animation.py --output gait_topology.gif
+```
+
+## Citation
+
+```bibtex
+@inproceedings{you2026higher,
+  title     = {Higher-Order Morphology Priors for Quadruped Reinforcement Learning
+               Under Actuator Degradation},
+  author    = {You, Derek and Shamsi, Zafir and Wang, Keqin and Allen-Blanchette, Christine},
+  booktitle = {BLPC Workshop, IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS)},
+  year      = {2026}
+}
 ```
 
 ## Acknowledgments

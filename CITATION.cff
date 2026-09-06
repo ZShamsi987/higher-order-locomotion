@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite the workshop paper."
+title: "higher-order-locomotion"
+authors:
+  - family-names: "Shamsi"
+    given-names: "Zafir"
+repository-code: "https://github.com/ZShamsi987/higher-order-locomotion"
+license: MIT
+preferred-citation:
+  type: conference-paper
+  title: "Higher-Order Morphology Priors for Quadruped Reinforcement Learning Under Actuator Degradation"
+  authors:
+    - family-names: "You"
+      given-names: "Derek"
+    - family-names: "Shamsi"
+      given-names: "Zafir"
+    - family-names: "Wang"
+      given-names: "Keqin"
+    - family-names: "Allen-Blanchette"
+      given-names: "Christine"
+  collection-title: "BLPC Workshop, IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS)"
+  year: 2026
