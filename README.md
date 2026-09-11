@@ -248,6 +248,26 @@ pytest
 python examples/gait_topology_animation.py --output gait_topology.gif
 ```
 
+## Repository layout
+
+```
+holo/
+  morphology/     cell complexes, incidence and Hodge operators, homology, symmetry groups
+  encoders/       per-joint MLP, GNN, attention, Hodge and equivariant Hodge encoders
+  policies/       gait commands, CPG baseline, joint-type parameter sharing
+  sim/            MJX environment, robot mappings, terrain, randomization, obstacle geometry
+  tasks/          velocity tracking and reward profiles, standing, one-leg and single-joint tasks
+  course/         obstacle-course layouts, metrics, solvability, statistics, rendering
+  rl/             PPO and MAPPO utilities
+  eval/           gait readouts, phase readouts, robustness statistics
+  deployment/     contact estimator, action filter, observation contract, sensor feedback
+  degradation/    the workshop paper: Go1 complex, Hodge actors, fault model, protocol
+scripts/          training, the degradation study, robot-model fetch
+tests/            44 test modules, CPU only
+topocyclebench/   standalone gait-topology toolkit with its own tests and docs
+docs/media/       figures and animations used in this README
+```
+
 ## Citation
 
 ```bibtex
