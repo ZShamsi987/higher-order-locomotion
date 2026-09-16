@@ -92,6 +92,10 @@ on a healthy robot, Hodge-F again had the highest return, ahead of the centraliz
 MLP. With healthy training the centralized MLP remains a strong baseline, and the
 faces pay off exactly where the policy has to learn compensation.
 
+<p align="center">
+  <img src="docs/media/poster.jpg" width="80%" alt="Workshop poster">
+</p>
+
 `holo/degradation/` is a standalone PyTorch implementation of the pieces described
 in the paper: the Go1 cell complex with its oriented incidence matrices (checked
 for $B_1 B_2 = 0$ when it is built), the joint feature layout, multi-rank Hodge
